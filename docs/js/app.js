@@ -2151,7 +2151,7 @@ addEventListener(
       far = 0;
       if (rev || (fresh && t - launch > 300) || (t - launch > 900 && a > 40 && a > wPeak * 0.7)) armed = true;
       up -= d;
-      Y = Math.max(0, Y + d);
+      Y = Math.min(Y, Math.max(Y + d, flying() || !armed ? P[at] : P[Math.max(0, at - 1)]));
       if (at > 0 && up > (armed ? 24 : 4500)) {
         to(flying() ? flyFrom : at - 1, 'scroll');
         Y = P[at];
