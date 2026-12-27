@@ -2090,7 +2090,7 @@ addEventListener(
       const b = $(ab.m === 'contact' ? 'abc' : 'abt');
       if (b.contains(e.target) && b.scrollHeight > b.clientHeight + 2 && (e.deltaY > 0 || b.scrollTop > 0)) return;
       e.preventDefault();
-      if (ab.t > 3 && Math.abs(e.deltaY) > 12 && performance.now() - wT > 170) about('', true);
+      if (ab.t > 3 && Math.abs(e.deltaY) > 12 && e.timeStamp - wT > 170) about('', true);
       wT = wStart = performance.now();
       wPeak = 9e3;
       return;
