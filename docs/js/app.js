@@ -1822,6 +1822,7 @@ function settle() {
   else if (at === 3) street(true, true);
   else if (at === 4) clock(true, true);
   if (at) panels(at);
+  else if (soon) to(soon.i, soon.by);
 }
 function drawFog() {
   const k = Math.min(1, (now - fog.t) / FOG),
@@ -1894,7 +1895,13 @@ const read = () => {
   const h = location.hash.slice(1).replace(/-details$/, '');
   return { i: Math.max(0, HASH.indexOf(h)), d: /-details$/.test(location.hash), desk: h === 'about' || h === 'contact' ? h : '' };
 };
+let soon = null; // a project clicked while the fog over the city was still clearing. only the last click counts
 function to(i, by) {
+  soon = null;
+  if (i && !at && !ab && fog && !fog.film && (by === 'click' || by === 'line') && canFly()) {
+    soon = { i, by };
+    return;
+  }
   const desk_ = !!ab && i > 0;
   deskA = ab && i && !still && ab.dir > 0 && abLive() ? snapshot(null, false) : null;
   leaveDesk();
@@ -2333,10 +2340,12 @@ function stage(dt) {
   if (home === uiOff) {
     uiOff = !home;
     for (const n of ['ui', 'hot']) {
-      $(n).inert = !home;
       $(n).style.opacity = home ? 1 : 0;
     }
   }
+  // the names and buildings can already be clicked while the fog clears
+  const city = home || (at === 0 && !ab && canFly());
+  if ($('hot').inert === city) $('ui').inert = $('hot').inert = !city;
   const w = $('wait');
   if (pend) {
     const f = pend.f,
@@ -2787,6 +2796,7 @@ addEventListener('pointermove', (e) => {
 let abQm = [0, 0];
 // m: 'about', 'contact', or '' to go back to the city
 function about(m, push, focus) {
+  soon = null;
   if (m && ab) {
     // already at the desk: only the words, the laptop and one small step change
     const was = ab.m;
