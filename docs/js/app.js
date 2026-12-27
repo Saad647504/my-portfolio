@@ -2248,7 +2248,7 @@ function steer(dt) {
     if (touch) return;
     if (nat) far = dir > 0 ? Y : 0;
     else if (far > g + 24) desk(1);
-    if (t - lastIn > 220 && !dragBar) Y += (g - Y) * (1 - Math.exp(-dt * 10));
+    if (far <= g + 24 && t - lastIn > 220 && !dragBar) Y += (g - Y) * (1 - Math.exp(-dt * 10));
     glide(t, dt);
     return;
   }
