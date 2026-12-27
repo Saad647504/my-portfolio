@@ -1,0 +1,12 @@
+{
+  "name": "my-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Saad Bachaoui's portfolio. Plain HTML, CSS and JavaScript, no build step.",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
