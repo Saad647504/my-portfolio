@@ -1989,7 +1989,7 @@ function to(i, by) {
     kGo = null;
   }
   deskA = null;
-  if (touch && by !== 'scroll') scrollTo({ top: P[at], behavior: still ? 'instant' : 'smooth' });
+  if (touch && by !== 'scroll') scrollTo({ top: P[at], behavior: 'smooth' });
 }
 // end whatever is running, cleanly, at the stop it was heading for
 function finish() {
@@ -2223,7 +2223,7 @@ addEventListener(
     }
     const i = Math.min(LAST, Math.max(0, q.at + Math.sign(d)));
     if (at === q.at) to(i, 'swipe');
-    if (at === i) scrollTo({ top: P[i], behavior: still ? 'instant' : 'smooth' });
+    if (at === i) scrollTo({ top: P[i], behavior: 'smooth' });
   },
   { passive: true },
 );
@@ -2858,7 +2858,7 @@ function about(m, push, focus) {
   bar();
   deskT = now;
   armed = false;
-  if (touch) scrollTo({ top: m ? P[deskAt()] : 0, behavior: still ? 'instant' : 'smooth' });
+  if (touch) scrollTo({ top: m ? P[deskAt()] : 0, behavior: 'smooth' });
   if (push) write(m, true);
 }
 function deskWords() {
