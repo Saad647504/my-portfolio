@@ -771,7 +771,6 @@ const KN = 492;
 for (const f of Object.values(FL)) {
   f.st = 0;
   f.pc = 0;
-  f.seen = false;
 } // st: 0 not started, 1 loading, 2 ready, 3 not possible
 let fl = null,
   flT = 0,
@@ -1561,17 +1560,8 @@ function arrive() {
     if (f) off(f, 60);
     panels(4);
   }
-  if (f) {
-    f.seen = true;
-    seen_(f);
-  }
 }
-const seen_ = (f) => {
-  if (f.to === 2) FL.B.seen = FL.C.seen = true;
-  if (f.to === 3 && f.id !== 'U') FL.D.seen = FL.Q.seen = true;
-  if (f.to === 4) FL.E.seen = FL.P.seen = true;
-};
-// Replay is the only way to see a flight again. a cut in time, so it goes through the fog too
+// Replay shows the flight again without leaving. a cut in time, so it goes through the fog too
 function again(f) {
   if (flying()) return;
   launch = performance.now();
@@ -1914,7 +1904,7 @@ function to(i, by) {
   const from = at,
     was = fl,
     wh = hang,
-    quick = by === 'line' || by === 'back' || desk_;
+    quick = by === 'back' || desk_;
   at = i;
   room = false;
   boost = 0;
@@ -1957,7 +1947,7 @@ function to(i, by) {
                     ? FL.P
                     : null;
   if (f === FL.B) f.again = wh === 2 ? 1 : 0; // from inside, the film starts through the fog
-  if (f === FL.E && !f.seen) f.again = cab && ok(FL.E) ? 0 : 1;
+  if (f === FL.E) f.again = cab && ok(FL.E) ? 0 : 1;
   if (i === 3) {
     car = 0;
     scene();
@@ -1967,7 +1957,7 @@ function to(i, by) {
   if (undo) {
     room = wh === 2;
     settle();
-  } else if (f && !f.seen && !quick && !was && !fog && (f.id !== 'B' || wh) && canFly() && f.st < 3) {
+  } else if (f && !quick && !was && !fog && (f.id !== 'B' || wh) && canFly() && f.st < 3) {
     if ((f.id === 'Q' || f.id === 'P') && !was) {
       dive = { i: f.id === 'Q' ? 1 : 4, t: now };
       $('skip').classList.add('on');
@@ -2005,8 +1995,6 @@ function finish() {
   if (fl) {
     const w = fl;
     fl = null;
-    w.seen = true;
-    seen_(w);
     $('skip').classList.remove('on');
     panels(0);
     if (w.id === 'U' || w.id === 'E') car = 2;
@@ -3043,7 +3031,6 @@ if (window.__test) {
     s6: [FL.E.st, FL.Q.st, FL.P.st].join(''),
     dive: !!dive,
     s5: [FL.D.st, FL.U.st].join(''),
-    seen: [FL.A.seen, FL.B.seen, FL.C.seen].map(Number).join(''),
     busy: flying(),
     v1: cl('v1'),
     v2: cl('v2'),
