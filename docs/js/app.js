@@ -1079,7 +1079,7 @@ function words() {
       const pic = i === 3 ? UR(car) : r,
         h = box?.offsetHeight || 200;
       cx = W / 2;
-      ty = Math.max(20, Math.min(pic[1] + pic[3] - 36, HH - 56 - h));
+      ty = Math.max(20, Math.min(pic[1] + pic[3] - 36, HH - (W > 700 ? 56 : 104) - h));
       if (i === at) $('floor').style.setProperty('--floor', ty - 84 + 'px');
     } else if (i === 4 || (i === 3 && car === 2)) ty = Math.min(ty, HH - 6 - (box?.offsetHeight || 70));
     e.style.setProperty('--cx', cx + 'px');
@@ -1295,7 +1295,7 @@ function roomWords(e, box) {
   e.style.setProperty('--cx', (low ? W / 2 : (edge + right) / 2 - 4) + 'px');
   e.style.setProperty(
     '--ty',
-    (low ? Math.min(IN[1] + 742 * k + 10, HH - 52 - h) : Math.max(12, Math.min(IN[1] + 270 * k, HH - 60 - h))) + 'px',
+    (low ? Math.min(IN[1] + 742 * k + 10, HH - (W > 700 ? 52 : 104) - h) : Math.max(12, Math.min(IN[1] + 270 * k, HH - 60 - h))) + 'px',
   );
 }
 // the words change softly, the picture does the rest
