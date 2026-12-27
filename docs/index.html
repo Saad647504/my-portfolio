@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Saad Bachaoui, computer engineering student</title>
+    <meta name="description" content="Portfolio of Saad Bachaoui, a computer engineering student at the University of Ottawa. Internal tools at Bombardier, a live task board, a digital circuit and a focus timer." />
+    <meta name="theme-color" content="#141a21" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Saad Bachaoui, computer engineering student" />
+    <meta property="og:description" content="I build tools, apps and hardware that solve everyday problems." />
+    <meta property="og:url" content="https://saad647504.github.io/my-portfolio/" />
+    <meta property="og:image" content="https://saad647504.github.io/my-portfolio/assets/icons/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://saad647504.github.io/my-portfolio/" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Without JavaScript or 3D graphics the page falls back to a plain, readable version -->
+    <script>
+      document.documentElement.className = 'live';
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <h1 class="sr" id="name">Saad Bachaoui</h1>
+
+    <!-- The scenes, from back to front. None of this is read aloud. -->
+    <canvas id="c" aria-hidden="true"></canvas>
+    <video id="film" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="land" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div id="hg" aria-hidden="true">
+      <img id="hgi" alt="" width="1600" height="900" /><i class="beacon"></i>
+    </div>
+    <!-- Inside the hangar. The script adds the three parts that can light up -->
+    <div id="in" aria-hidden="true"><img id="ini" alt="" /><i id="ind"></i><div id="inp"></div><i id="ins"></i></div>
+    <video id="go" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="out" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="hop" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="dive" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div id="st" aria-hidden="true"><img class="w" id="sti" alt="" width="1600" height="900" /><img class="e" id="ste" alt="" width="1600" height="900" /></div>
+    <video id="send" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div id="lv" aria-hidden="true"><b></b><svg viewBox="0 0 1280 720"><path d="M619.3 345.0L646.3 344.8L646.4 391.6L657.0 391.4L667.6 391.3L678.2 391.2L688.7 391.1L699.3 390.9L699.3 390.9L699.2 344.3L709.7 344.2L709.7 344.2L709.8 390.8L720.4 390.7L720.4 390.7L720.2 344.1L730.7 344.0L730.7 344.0L730.9 390.6L741.4 390.4L741.4 390.4L741.2 343.9L751.7 343.8L751.7 343.8L751.9 390.3L762.4 390.2L772.9 390.1L772.9 390.1L772.7 343.6L783.1 343.5L783.1 343.5L783.4 389.9L793.8 389.8L793.8 389.8L793.6 343.4L804.0 343.3L804.0 343.3L804.3 389.7L814.7 389.6L814.7 389.6L814.5 343.2L824.9 343.1L835.3 343.0L835.3 343.0L835.6 389.3L846.0 389.2L846.0 389.2L845.7 342.9L856.0 342.8L856.0 342.8L856.4 389.1L866.7 388.9L877.1 388.8L887.5 388.7L897.8 388.6L908.2 388.4L918.5 388.3L918.5 388.3L918.1 342.2L928.4 342.1L928.4 342.1L928.8 388.2L939.1 388.1L949.4 388.0L949.4 388.0L949.0 341.9L959.3 341.8L959.3 341.8L959.7 387.8L970.0 387.7L980.2 387.6L990.5 387.5L990.5 387.5L990.0 341.5L1000.2 341.4L1010.5 341.3L1010.5 341.3L1011.0 387.2L1021.2 387.1L1031.4 387.0L1031.4 387.0L1030.9 341.1L1041.1 341.0L1041.1 341.0L1041.6 386.9L1051.8 386.7L1051.8 386.7L1051.2 340.9L1061.4 340.8L1061.4 340.8L1062.0 386.6L1072.1 386.5L1082.3 386.4L1082.3 386.4L1081.7 340.6L1091.8 340.5L1091.8 340.5L1092.4 386.3L1102.6 386.1L1112.7 386.0L1112.7 386.0L1112.1 340.3L1122.2 340.2L1132.3 340.1L1142.4 340.0L1142.4 340.0L1143.0 385.7L1153.1 385.5L1153.1 385.5L1152.4 339.9L1162.5 339.9L1192.6 339.6" fill="none" stroke="#ffb14a" stroke-opacity=".22" stroke-width="11" stroke-linejoin="round" class="wv"/><path d="M619.3 345.0L646.3 344.8L646.4 391.6L657.0 391.4L667.6 391.3L678.2 391.2L688.7 391.1L699.3 390.9L699.3 390.9L699.2 344.3L709.7 344.2L709.7 344.2L709.8 390.8L720.4 390.7L720.4 390.7L720.2 344.1L730.7 344.0L730.7 344.0L730.9 390.6L741.4 390.4L741.4 390.4L741.2 343.9L751.7 343.8L751.7 343.8L751.9 390.3L762.4 390.2L772.9 390.1L772.9 390.1L772.7 343.6L783.1 343.5L783.1 343.5L783.4 389.9L793.8 389.8L793.8 389.8L793.6 343.4L804.0 343.3L804.0 343.3L804.3 389.7L814.7 389.6L814.7 389.6L814.5 343.2L824.9 343.1L835.3 343.0L835.3 343.0L835.6 389.3L846.0 389.2L846.0 389.2L845.7 342.9L856.0 342.8L856.0 342.8L856.4 389.1L866.7 388.9L877.1 388.8L887.5 388.7L897.8 388.6L908.2 388.4L918.5 388.3L918.5 388.3L918.1 342.2L928.4 342.1L928.4 342.1L928.8 388.2L939.1 388.1L949.4 388.0L949.4 388.0L949.0 341.9L959.3 341.8L959.3 341.8L959.7 387.8L970.0 387.7L980.2 387.6L990.5 387.5L990.5 387.5L990.0 341.5L1000.2 341.4L1010.5 341.3L1010.5 341.3L1011.0 387.2L1021.2 387.1L1031.4 387.0L1031.4 387.0L1030.9 341.1L1041.1 341.0L1041.1 341.0L1041.6 386.9L1051.8 386.7L1051.8 386.7L1051.2 340.9L1061.4 340.8L1061.4 340.8L1062.0 386.6L1072.1 386.5L1082.3 386.4L1082.3 386.4L1081.7 340.6L1091.8 340.5L1091.8 340.5L1092.4 386.3L1102.6 386.1L1112.7 386.0L1112.7 386.0L1112.1 340.3L1122.2 340.2L1132.3 340.1L1142.4 340.0L1142.4 340.0L1143.0 385.7L1153.1 385.5L1153.1 385.5L1152.4 339.9L1162.5 339.9L1192.6 339.6" fill="none" stroke="#ffe3b0" stroke-width="2.4" stroke-linejoin="round" class="wv"/></svg></div>
+    <video id="climb" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="drop" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video id="fall" class="fm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <canvas id="k" aria-hidden="true"></canvas>
+    <div id="edge" aria-hidden="true"><i></i><i></i></div>
+    <div id="shade" aria-hidden="true"><img id="sh1" alt="" /><img id="sh2" alt="" /><img id="sh3" alt="" /><img id="sh4" alt="" /></div>
+    <div id="floor" aria-hidden="true"></div>
+
+    <main id="main">
+      <section id="s0" aria-label="Home">
+        <div id="hot"></div>
+        <div id="ui">
+          <h2>COMPUTER ENGINEERING STUDENT</h2>
+          <p>I build tools, apps and hardware that solve everyday problems.</p>
+          <nav id="nav" aria-label="Projects"></nav>
+          <nav id="more" aria-label="More"><a id="m0" href="#about">About</a><a id="m1" class="cv" href="#about">Résumé</a><a id="m2" href="#contact">Contact</a></nav>
+        </div>
+      </section>
+
+      <section id="v2" class="pj" aria-labelledby="h1">
+        <div class="in">
+          <h2 id="h1">BOMBARDIER</h2>
+          <p class="se" id="se1">I built internal apps and automated workflows for Bombardier's Technical Services team.</p>
+          <p class="ac"><button class="go" id="bx"><span>Explore the tools</span><svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></button><button class="mo" data-details="1">Details<span class="sr"> about Bombardier</span></button></p>
+        </div>
+        <svg id="hit" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+        <div class="ix" id="ap" hidden>
+          <p class="lab" id="apl">Made-up bulletins</p>
+          <h3 id="aph" tabindex="-1">3 bulletins are stuck.</h3>
+          <p class="se" id="aps">Pick a part and get it moving.</p>
+          <p class="ac"><button class="go" id="apy" hidden><span>Send a reminder</span><svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></button><button class="mo" id="apd" data-details="1" hidden>About the real ones</button></p>
+          <p class="ws" id="apw" role="group" aria-label="Parts of the plane"></p>
+          <p class="ac bk"><button class="mo" id="apb">Back</button></p>
+          <p class="sr" role="status" id="apv"></p>
+        </div>
+      </section>
+
+      <section id="v1" class="pj" aria-labelledby="h2">
+        <div class="in">
+          <h2 id="h2">VALEX</h2>
+          <p class="se" id="se2">A real-time board that keeps a team and its tasks in sync.</p>
+          <p class="ac"><button class="go" id="vx"><span>Try the board</span><svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></button><button class="mo" data-details="2">Details<span class="sr"> about Valex</span></button></p>
+        </div>
+        <div class="ix" id="bo" hidden>
+          <h3 class="sr" id="boh" tabindex="-1">Task board</h3>
+          <div class="kb" id="k1"></div>
+          <p class="se" id="say" aria-live="polite">Drag a task, or press it. Both towers follow.</p>
+          <p class="ac"><a class="go" href="https://valex-delta.vercel.app/" target="_blank" rel="noopener">Open the live app<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><button class="mo" data-back>Back</button></p>
+        </div>
+      </section>
+
+      <section id="v3" class="pj" aria-labelledby="h3">
+        <div class="in">
+          <h2 id="h3">UART</h2>
+          <p class="se" id="se3">A digital circuit that sends traffic light changes to a computer, one bit at a time.</p>
+          <p class="ac"><button class="go" id="sc"><span>Send a car</span><svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></button><button class="mo" data-details="3">Details<span class="sr"> about UART</span></button></p>
+        </div>
+      </section>
+
+      <section id="v4" class="pj" aria-labelledby="h4">
+        <div id="ti"><h2 id="h4" aria-label="ProcrastiMate"><span aria-hidden="true">PROCRAST<span id="tI">I</span><span id="tM">M</span>ATE</span></h2><img id="spire" alt="" aria-hidden="true" /></div>
+        <div id="mi" role="group" aria-label="Length of the session">
+          <button id="mm" aria-label="Five minutes less"><i></i></button>
+          <input id="cu" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Minutes, 1 to 180" value="25" />
+          <button id="mp" aria-label="Five minutes more"><i></i><i></i></button>
+        </div>
+        <div class="in" id="pa">
+          <p class="se" id="se4">A focus timer that helps you get started.</p>
+          <p class="ac"><button class="go" id="gs"><span>Start focus</span><svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></button><button class="mo" data-details="4">Details<span class="sr"> about ProcrastiMate</span></button></p>
+        </div>
+        <div class="in" id="pb" hidden>
+          <p class="ac"><button class="go" id="pz">Pause</button><button class="mo" id="rs">Reset</button><button class="mo" id="sk">Skip to the end</button></p>
+        </div>
+        <p class="sr" role="status" id="ls"></p>
+      </section>
+    </main>
+
+    <!-- The small links at the bottom of every project -->
+    <nav id="bar" aria-label="Move around" hidden><span><button id="home">Back to the city</button><button id="re">Replay</button></span><button id="next"></button></nav>
+
+    <!-- Project details. They open over the scene and never depend on a film or a demo. -->
+    <div id="dim" aria-hidden="true"></div>
+    <section id="dt" role="dialog" aria-modal="true" aria-label="Project details" hidden>
+      <button id="dx">Close</button>
+      <article id="d1" class="det" aria-labelledby="d1t" hidden>
+        <header>
+          <h2 id="d1t" tabindex="-1">BOMBARDIER</h2>
+          <p class="meta">Technical Services Intern, 2026</p>
+          <h3>Tools</h3>
+          <p>Power Apps, Power Automate, Power Query, Power BI, SharePoint</p>
+        </header>
+        <div class="body">
+          <h3>The problem</h3>
+          <p>Aircraft makers send out service bulletins, which are instructions for inspecting or changing a plane. The team followed each one, from first draft to publication, in spreadsheets.</p>
+          <h3>What I built</h3>
+          <ul>
+            <li><b>SB Vault</b>, built with the lead developer, puts every bulletin in one app. I added 20+ features, such as permissions by role, automatic reminders, and a warning when someone else has changed the same record.</li>
+            <li><b>The move from the old data.</b> I cleaned and combined 36,000+ rows from 2 sources, then led sessions with the teams to bring their work over.</li>
+            <li><b>Progress reports</b> for the director and the daily management meetings.</li>
+            <li><b>A project tracker</b>, built alone and adopted by our 5-person team for 13 projects.</li>
+            <li><b>A support chat</b> with 3 automatic alerts, designed to cover for our main support expert during a 5-week absence.</li>
+            <li><b>An approval app</b> that sends each request through rounds of approvers and records every decision. I built it while coaching a newer intern.</li>
+          </ul>
+          <h3>A hard part</h3>
+          <p>Bulletins that belonged together were never linked in the old data. I rebuilt those links with Power Query before the data moved to the new app.</p>
+          <p class="note">The bulletins in the demo are made up. No company data or screens appear on this site.</p>
+        </div>
+      </article>
+      <article id="d2" class="det" aria-labelledby="d2t" hidden>
+        <header>
+          <h2 id="d2t" tabindex="-1">VALEX</h2>
+          <p class="meta">Personal project</p>
+          <h3>Tools</h3>
+          <p>TypeScript, Next.js, React, Node.js, Express, Socket.IO, PostgreSQL, Prisma</p>
+          <p class="lk"><a href="https://valex-delta.vercel.app/" target="_blank" rel="noopener">Open the live app<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><a href="https://github.com/Saad647504/valex" target="_blank" rel="noopener">Source code<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a></p>
+        </header>
+        <div class="body">
+          <h3>The problem</h3>
+          <p>On a shared board, what you see goes out of date the moment a teammate moves a task.</p>
+          <h3>What I built</h3>
+          <ul>
+            <li>A task board with drag and drop, for projects with members and roles.</li>
+            <li>A server with logins and permissions, and a PostgreSQL database behind it.</li>
+            <li>A live channel for each project. When someone adds, moves, edits or deletes a task, everyone on that board sees it.</li>
+            <li>Task suggestions from the OpenAI API, with a daily limit for each person.</li>
+          </ul>
+          <h3>A hard part</h3>
+          <p>After a dropped connection, the server treats a returning browser as a stranger, so live updates stop without any warning. The browser now remembers which boards are open and joins them again each time it reconnects.</p>
+        </div>
+      </article>
+      <article id="d3" class="det" aria-labelledby="d3t" hidden>
+        <header>
+          <h2 id="d3t" tabindex="-1">UART</h2>
+          <p class="meta">University of Ottawa course project, team of two</p>
+          <h3>Tools</h3>
+          <p>VHDL, state machines, serial communication</p>
+          
+        </header>
+        <div class="body">
+          <h3>The problem</h3>
+          <p>A traffic light controller knows what its lights are doing, but nothing outside the chip does. We wanted a computer to hear about every change.</p>
+          <h3>What I built</h3>
+          <ul>
+            <li>A controller for a main street and a side street, written as a state machine with six states.</li>
+            <li>A transmitter and a receiver. Each letter travels as ten bits: a start bit, eight data bits and a stop bit.</li>
+            <li>A clock divider that brings 50 MHz down to 9600 bits per second, with 16 samples for every bit.</li>
+            <li>A message for every change. “Pv Lr” means the main street is green and the side street is red.</li>
+          </ul>
+          <h3>A hard part</h3>
+          <p>The request to send lasts one clock cycle, but the transmitter only looks up every 325 cycles, so it would miss almost all of them. We store the request until the transmitter is ready to take it.</p>
+        </div>
+      </article>
+      <article id="d4" class="det" aria-labelledby="d4t" hidden>
+        <header>
+          <h2 id="d4t" tabindex="-1">PROCRASTIMATE</h2>
+          <p class="meta">Personal project</p>
+          <h3>Tools</h3>
+          <p>JavaScript, WebGL2, Web Audio, Firebase, Cloudflare Workers, Playwright</p>
+          <p class="lk"><a href="https://procrastimate-chi.vercel.app/" target="_blank" rel="noopener">Open the live app<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><a href="https://github.com/Saad647504/procrastimate" target="_blank" rel="noopener">Source code<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a></p>
+        </header>
+        <div class="body">
+          <h3>The problem</h3>
+          <p>Starting is the hard part. You name the thing you’re avoiding, set a timer, and stay until the brain is full.</p>
+          <h3>What I built</h3>
+          <ul>
+            <li>A focus timer that stays right after a refresh or when the computer sleeps.</li>
+            <li>A brain that fills with red as the session goes on, drawn live by the graphics card.</li>
+            <li>Accounts with streaks, weekly goals and stats, and a guest mode to look around.</li>
+            <li>An AI coach on a small server that keeps its key out of the page.</li>
+            <li>Tests in Chrome, Firefox and Safari’s engine that run with every change.</li>
+          </ul>
+          <h3>A hard part</h3>
+          <p>You can finish a session offline, or use two devices at once. Each change gets a number and waits on the device until the account has it, so a change that is sent twice still counts once.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- About and Contact share the desk behind the board -->
+    <div id="abv" aria-hidden="true"></div>
+    <section id="ab" aria-label="About and contact">
+      <div id="abt" class="cur" aria-labelledby="abh">
+        <h2 id="abh" tabindex="-1">BEHIND THE BOARD</h2>
+        <p class="big">I'm Saad, a third-year computer engineering student at the University of Ottawa. I spent the past year at Bombardier, building tools that save my team time. On my own, I make apps and hardware for the same reason: I like building things people end up using.</p>
+        <h3>Experience</h3>
+        <dl><div><dt>Technical Services Intern, Bombardier</dt><dd>2026</dd></div><div><dt>University of Ottawa</dt><dd>2023 to 2028</dd></div></dl>
+        <h3>What I work with</h3>
+        <dl><div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL</dd></div><div><dt>Web</dt><dd>React, Next.js, Node.js</dd></div><div><dt>Real time</dt><dd>WebSockets, Socket.IO</dd></div><div><dt>Data</dt><dd>PostgreSQL, Firebase</dd></div><div><dt>Automation</dt><dd>Power Apps, Power Automate, Power Query, Power BI</dd></div><div><dt>Hardware</dt><dd>VHDL</dd></div></dl>
+        <p class="lk"><a class="go cv" href="#about">Résumé<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><button class="go" id="toc">Contact<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></button><a href="https://github.com/Saad647504" target="_blank" rel="noopener">GitHub<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><a href="https://www.linkedin.com/in/saad-bachaoui-b1323633b" target="_blank" rel="noopener">LinkedIn<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a></p>
+        <p class="nt" role="status"></p>
+      </div>
+      <div id="abc" class="cur" aria-labelledby="ach">
+        <h2 id="ach" tabindex="-1">LET'S CONNECT</h2>
+        <p class="big">I'm always open to internships, interesting projects and conversations about engineering.</p>
+        <p class="ml"><a id="mail" href="mailto:saabachaoui@gmail.com">saabachaoui@gmail.com</a><button id="cp">Copy</button></p>
+        <p class="lk"><a href="https://www.linkedin.com/in/saad-bachaoui-b1323633b" target="_blank" rel="noopener">LinkedIn<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><a href="https://github.com/Saad647504" target="_blank" rel="noopener">GitHub<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a><a class="go cv" href="#contact">Résumé<svg class="ar" viewBox="0 0 13 13" aria-hidden="true"><path d="M2 11 11 2M4 2h7v7"/></svg></a></p>
+        <p class="nt" role="status" id="cps"></p>
+        <p><button class="mo" id="toa">About me</button></p>
+      </div>
+      <button id="abb">Back to the city</button>
+    </section>
+
+    <button id="skip">Skip</button>
+    <p id="wait" role="status"></p>
+    <p id="live" class="sr" aria-live="polite"></p>
+    <!-- These set how long the page is, so the scroll bar has one stop for each scene -->
+    <div id="len" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
+  </body>
+</html>
