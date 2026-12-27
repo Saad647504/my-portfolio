@@ -393,7 +393,7 @@ addEventListener('resize', () => {
   if (fog && !fog.film) settle();
   loadFilm();
   lay();
-  Y = rest ? P[at] : k * P[1];
+  Y = ab ? P[deskAt()] : rest ? P[at] : k * P[1];
   sy = Y;
   wrote = Math.round(sy);
   if (!touch) scrollTo({ top: wrote, behavior: 'instant' });
@@ -1125,16 +1125,20 @@ function edges(dt = 0) {
 }
 // the small links at the bottom: back, replay, and what comes next
 function bar() {
-  const busy = !at || flying() || !!dtOn || (at === 4 && kMode === 'hush');
-  $('bar').hidden = false;
-  $('bar').classList.toggle('no', busy);
-  if (busy) return;
-  $('next').textContent = at === LAST ? 'About me' : 'Next: ' + NAMES[at + 1];
-  $('re').hidden = !canFly() || wayIn().st === 3;
+  const b = $('bar');
+  b.classList.toggle('off', (!at && !ab) || ab?.dir < 0 || !!dtOn || (at === 4 && kMode === 'hush'));
+  b.classList.toggle('no', flying() || ab?.m === 'contact' || (!!ab && abStack()));
+  for (const [id, on] of [
+    ['b0', ab?.m === 'about'],
+    ['b2', ab?.m === 'contact'],
+  ])
+    on ? $(id).setAttribute('aria-current', 'page') : $(id).removeAttribute('aria-current');
+  if (ab || at) $('next').textContent = 'Next: ' + (ab ? 'Contact' : at === LAST ? 'About' : NAMES[at + 1]);
+  $('re').hidden = !at || !canFly() || wayIn().st === 3;
 }
 const wayIn = () => (at === 1 ? FL.A : at === 2 ? (FL.B.st < 3 ? FL.B : FL.C) : at === 3 ? FL.D : FL.E);
-$('home').onclick = () => to(0, 'line');
-$('next').onclick = () => (at === LAST ? about('about', true) : to(at + 1, 'click'));
+$('home').onclick = () => (ab ? about('', true) : to(0, 'line'));
+$('next').onclick = () => (ab ? about('contact', true) : at === LAST ? about('about', true) : to(at + 1, 'click'));
 $('re').onclick = () => again(wayIn());
 
 // ---------- demos. the introduction steps aside, the demo takes its place, one link brings the words back
@@ -1626,8 +1630,10 @@ const paint = () => {
   painting = false;
 };
 const flip = (r) => [r[0], r[1] + r[3], r[2], -r[3]];
+let deskA = null; // the desk, when a project comes after it
 function snapshot(was, wasHang) {
   // what the visitor sees now: a film frame, the hangar, or the live canvas
+  if (deskA) return deskA;
   if (was && was.el.readyState >= 2 && now - flT > 0.2) {
     const v = was.el;
     gl.activeTexture(gl.TEXTURE0);
@@ -1793,12 +1799,13 @@ function drift(from, was, wasHang) {
     settle();
     return;
   }
-  const home = at === 0;
+  const home = at === 0,
+    city = from === 0 && !was && !deskA;
   fog = {
     a,
     t: now,
-    zoomA: from === 0 && !was ? spot([0, 3, 0, 1, 4][at]) : mid_(),
-    zA: from === 0 && !was ? 1.5 : home ? 1.02 : 1.13,
+    zoomA: city ? spot([0, 3, 0, 1, 4][at]) : mid_(),
+    zA: city ? 1.5 : home ? 1.02 : 1.13,
     zoomB: home ? spot([0, 3, 0, 1, 4][from]) : mid_(),
     zB: home ? 1.5 : 1.13,
     to: at,
@@ -1898,6 +1905,8 @@ const read = () => {
   return { i: Math.max(0, HASH.indexOf(h)), d: /-details$/.test(location.hash), desk: h === 'about' || h === 'contact' ? h : '' };
 };
 function to(i, by) {
+  const desk_ = !!ab && i > 0;
+  deskA = ab && i && !still && ab.dir > 0 && abLive() ? snapshot(null, false) : null;
   leaveDesk();
   if (dtOn) details(0);
   if (!B || i < 0 || i > LAST) return;
@@ -1905,7 +1914,7 @@ function to(i, by) {
   const from = at,
     was = fl,
     wh = hang,
-    quick = by === 'line' || by === 'back';
+    quick = by === 'line' || by === 'back' || desk_;
   at = i;
   room = false;
   boost = 0;
@@ -1913,7 +1922,7 @@ function to(i, by) {
   armed = false;
   launch = performance.now();
   const flyWas = flyFrom;
-  flyFrom = Math.min(from, i);
+  flyFrom = desk_ ? i : Math.min(from, i);
   if (by !== 'scroll') {
     far = 0;
     dir = 0;
@@ -1979,6 +1988,7 @@ function to(i, by) {
     drift(kGo ? kGo.from : from, was, wh);
     kGo = null;
   }
+  deskA = null;
   if (touch && by !== 'scroll') scrollTo({ top: P[at], behavior: still ? 'instant' : 'smooth' });
 }
 // end whatever is running, cleanly, at the stop it was heading for
@@ -2026,6 +2036,14 @@ RM.addEventListener?.('change', () => {
   if (still) finish();
 });
 addEventListener('keydown', (e) => {
+  if (ab && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+    if (d && !(e.key === ' ' && e.target.closest?.('a, button')) && !reads({ target: $(ab.m === 'contact' ? 'abc' : 'abt') }, d)) {
+      e.preventDefault();
+      if (!e.repeat) desk(d);
+      return;
+    }
+  }
   if (e.key !== 'Escape') return;
   if (dtOn) details(0, true);
   else if (ab) about('', true);
@@ -2056,7 +2074,7 @@ document.addEventListener('visibilitychange', () => {
 });
 // can this panel still scroll in that direction? then let the visitor read it first
 const reads = (e, d) => {
-  const b = e.target.closest?.('#dt');
+  const b = e.target.closest?.('#dt, #abt, #abc');
   return (
     !!b && b.scrollHeight > b.clientHeight + 2 && (d > 0 ? b.scrollTop + b.clientHeight < b.scrollHeight - 1 : b.scrollTop > 0)
   );
@@ -2086,16 +2104,8 @@ addEventListener(
   (e) => {
     if (e.ctrlKey) return;
     if (dtOn) return; // reading the details: the page scrolls them itself
-    if (ab) {
-      const b = $(ab.m === 'contact' ? 'abc' : 'abt');
-      if (b.contains(e.target) && b.scrollHeight > b.clientHeight + 2 && (e.deltaY > 0 || b.scrollTop > 0)) return;
-      e.preventDefault();
-      if (ab.t > 3 && Math.abs(e.deltaY) > 12 && e.timeStamp - wT > 170) about('', true);
-      wT = wStart = performance.now();
-      wPeak = 9e3;
-      return;
-    }
-    const t = performance.now(),
+    // the browser's own clock says when the wheel moved, even if the page was busy at that moment
+    const t = e.timeStamp || performance.now(),
       d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1),
       a = Math.abs(d);
     if (!a) return;
@@ -2116,8 +2126,13 @@ addEventListener(
     if (fresh) held = false;
     e.preventDefault();
     if (held || hand || document.querySelector('.kb .up')) return;
-    lastIn = t;
+    lastIn = performance.now();
     dir = Math.sign(d);
+    if (ab) {
+      if ((fresh && now - deskT > 0.25) || (now - deskT > 1.1 && a > 40 && a > wPeak * 0.7)) armed = true;
+      if (armed && Math.abs((past += d)) > 60) desk(dir);
+      return;
+    }
     if (d > 0) {
       up = 0;
       if (
@@ -2126,11 +2141,11 @@ addEventListener(
       )
         armed = true;
       speedUp(d);
-      Y = Math.max(Y, Math.min(Y + d, flying() || !armed ? P[at] : P[Math.min(LAST, at + 1)]));
+      Y = Math.max(Y, Math.min(Y + d, flying() || !armed ? P[at] : P[at + 1]));
       if (!flying() && armed && at < LAST && Y > P[at] + 24) to(at + 1, 'scroll');
       else if (!flying() && armed && at === LAST) {
         // past the last project: the desk behind it all
-        if ((past += d) > 60) about('about', true);
+        if ((past += d) > 60) desk(1);
       }
     } else {
       far = 0;
@@ -2158,7 +2173,7 @@ addEventListener('mouseup', () => {
 addEventListener(
   'scroll',
   () => {
-    if (ab || dtOn) return;
+    if (dtOn) return;
     const y = scrollY;
     if (Math.abs(y - wrote) < 2) {
       wrote = -1e9;
@@ -2187,7 +2202,7 @@ addEventListener(
     const p = e.touches[0];
     t0 =
       e.touches.length === 1 && !e.target.closest('.kb button,input')
-        ? { x: p.clientX, y: p.clientY, t: performance.now(), at, e }
+        ? { x: p.clientX, y: p.clientY, t: performance.now(), at, e, m: ab?.m, r: [reads(e, -1), reads(e, 1)] }
         : null;
   },
   { passive: true },
@@ -2200,15 +2215,10 @@ addEventListener(
     if (!q || hand || dtOn || e.touches.length) return;
     const p = e.changedTouches[0],
       d = q.y - p.clientY;
-    if (Math.abs(d) < 50 || Math.abs(d) < Math.abs(p.clientX - q.x) * 1.3 || performance.now() - q.t > 600 || reads(q.e, d))
+    if (Math.abs(d) < 50 || Math.abs(d) < Math.abs(p.clientX - q.x) * 1.3 || performance.now() - q.t > 900 || q.r[+(d > 0)])
       return;
-    if (ab) {
-      const b = $(ab.m === 'contact' ? 'abc' : 'abt');
-      if (d < 0 && ab.t > 3 && !(b.contains(q.e.target) && b.scrollTop > 0)) about('', true);
-      return;
-    }
-    if (at === LAST && q.at === LAST && d > 0) {
-      about('about', true);
+    if (ab || (at === LAST && q.at === LAST && d > 0)) {
+      if (ab?.m === q.m) desk(Math.sign(d));
       return;
     }
     const i = Math.min(LAST, Math.max(0, q.at + Math.sign(d)));
@@ -2218,21 +2228,33 @@ addEventListener(
   { passive: true },
 );
 function steer(dt) {
-  if (ab) {
-    Y = sy = 0;
-    if (scrollY > 1) {
-      wrote = 0;
-      scrollTo({ top: 0, behavior: 'instant' });
-    }
-    return;
-  }
   if (dtOn) return;
   const t = performance.now(),
     nat = t - lastNat < 400 || dragBar,
     tol = touch ? HH * 0.3 : 24;
+  if (ab) {
+    // About and Contact are the last two stops on the same bar
+    if (flying() || ab.t < 3 || (ab.m === 'contact' && ab.cv < 0.6)) deskT = now;
+    const g = ab.dir < 0 ? 0 : P[deskAt()];
+    if (nat && ab.dir > 0 && dir > 0 && Y > g + tol) desk(1);
+    else if (nat && ab.dir > 0 && dir < 0 && Y < g - tol) {
+      // dragged a long way up: straight to that stop
+      let i = LAST;
+      while (i > 0 && Y < P[i] - HH * 0.25) i--;
+      if (i === LAST) desk(-1);
+      else if (!flying()) i ? to(i, 'desk') : about('', true);
+      return;
+    }
+    if (touch) return;
+    if (nat) far = dir > 0 ? Y : 0;
+    else if (far > g + 24) desk(1);
+    if (t - lastIn > 220 && !dragBar) Y += (g - Y) * (1 - Math.exp(-dt * 10));
+    glide(t, dt);
+    return;
+  }
   if (nat) {
     // follow the page to wherever it was scrolled
-    if (dir > 0 && !flying() && at < LAST && Y > P[at] + tol) to(at + 1, 'scroll');
+    if (dir > 0 && !flying() && Y > P[at] + tol) at < LAST ? to(at + 1, 'scroll') : desk(1);
     else if (dir < 0 && at > 0 && (flying() ? up > tol : Y < P[at] - tol)) {
       let i = flying() ? flyFrom : at - 1;
       while (i > 0 && Y < P[i] - HH * 0.25) i--;
@@ -2243,7 +2265,7 @@ function steer(dt) {
       if (touch) finish();
       else boost = FAST - 1;
     }
-  } else if (!touch && dir > 0 && !flying() && far > P[at] + 24 && at < LAST) to(at + 1, 'scroll'); // dragged further down: carry on to the next stop
+  } else if (!touch && dir > 0 && !flying() && far > P[at] + 24) at < LAST ? to(at + 1, 'scroll') : desk(1); // dragged further down: carry on to the next stop
   if (nat) far = dir > 0 ? Y : 0;
   if (touch) return;
   if (flying() && far > P[at] + 24) boost = FAST - 1;
@@ -2253,15 +2275,46 @@ function steer(dt) {
     Y += (g - Y) * (1 - Math.exp(-dt * 10));
     if (Math.abs(g - Y) < 0.6) Y = g;
   }
-  if (t - lastNat > 220 && !dragBar) {
-    sy += (Y - sy) * (1 - Math.exp(-dt * 15));
-    if (Math.abs(Y - sy) < 0.6) sy = Y;
-    const r = Math.round(sy);
-    if (Math.abs(r - scrollY) >= 1) {
-      wrote = r;
-      scrollTo({ top: r, behavior: 'instant' });
+  glide(t, dt);
+}
+// move the bar itself
+function glide(t, dt) {
+  if (t - lastNat < 220 || dragBar) return;
+  sy += (Y - sy) * (1 - Math.exp(-dt * 15));
+  if (Math.abs(Y - sy) < 0.6) sy = Y;
+  const r = Math.round(sy);
+  if (Math.abs(r - scrollY) >= 1) {
+    wrote = r;
+    scrollTo({ top: r, behavior: 'instant' });
+  }
+}
+// one stop further along the road after the last project: ProcrastiMate, About, Contact
+const deskAt = () => (ab?.m === 'contact' ? LAST + 2 : LAST + 1);
+let deskT = -9, // since when the desk stands still
+  deskW = 0;
+function desk(d) {
+  if (flying() || now - deskT < 0.25 || ab?.dir < 0) return;
+  if (d > 0) {
+    if (ab?.m === 'contact') return;
+    about(ab ? 'contact' : 'about', !ab);
+    if (!ab) return;
+    if (ab.m === 'contact') write('contact', false);
+  } else {
+    if (!ab) return;
+    far = 0;
+    if (ab.m === 'contact') {
+      about('about');
+      write('about', false);
+    } else if (kReady()) to(LAST, 'desk');
+    else {
+      // the clock tower is not there yet: stay at the desk until it is
+      if (!deskW) deskW = loadClock().then(() => ((deskW = 0), ab?.m === 'about' && ab.dir > 0 && to(LAST, 'desk')));
+      return;
     }
   }
+  deskT = now;
+  armed = false;
+  past = 0;
 }
 let far = 0;
 const cam = () => {
@@ -2383,6 +2436,9 @@ function boot() {
     about(q.desk);
     ab.t = 99;
     ab.cv = q.desk === 'contact' ? 1 : 0;
+    Y = sy = P[deskAt()];
+    wrote = Math.round(sy);
+    scrollTo({ top: wrote, behavior: 'instant' });
     loadFilm();
     return;
   }
@@ -2799,6 +2855,10 @@ function about(m, push, focus) {
     if (still) ab.t = -9;
     $('ab').classList.remove('in');
   }
+  bar();
+  deskT = now;
+  armed = false;
+  if (touch) scrollTo({ top: m ? P[deskAt()] : 0, behavior: still ? 'instant' : 'smooth' });
   if (push) write(m, true);
 }
 function deskWords() {
@@ -2810,6 +2870,7 @@ function leaveDesk() {
   ab = null;
   $('ab').classList.remove('on', 'in');
   $('abv').style.opacity = 0;
+  bar();
 }
 const HELLO = 'Say hello';
 function abStep(dt) {
@@ -2878,8 +2939,8 @@ const link = (id, f) =>
 link('m0', () => about('about', true));
 link('m2', () => about('contact', true));
 link('toc', () => about('contact', true));
-link('toa', () => about('about', true));
-link('abb', () => about('', true));
+link('b0', () => ((far = 0), about('about', true)));
+link('b2', () => about('contact', true));
 document.querySelectorAll('.cv').forEach((a) => {
   if (RESUME) {
     a.href = RESUME;

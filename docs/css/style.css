@@ -82,7 +82,7 @@ button,
   color: var(--ivory);
   opacity: 0.86;
 }
-:is(.go, .lk a, .mo, #bar button, #abb, #dx, #cp):hover {
+:is(.go, .lk a, .mo, #bar button, #bar a, #dx, #cp):hover {
   color: #fff;
   opacity: 1;
 }
@@ -919,6 +919,7 @@ button,
   left: clamp(16px, 2.3vw, 44px);
   right: clamp(16px, 2.3vw, 44px);
   bottom: clamp(6px, 1.6vh, 20px);
+  z-index: 5;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -928,20 +929,43 @@ button,
     0 1px 3px #0b0f15;
   transition: opacity 0.35s;
 }
-#bar.no {
+#bar span {
+  display: flex;
+  gap: 1.6em;
+  transition: opacity 0.35s;
+}
+#bar :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mist);
+  text-decoration: none;
+  pointer-events: auto;
+  opacity: 0.95;
+}
+#bar [aria-current] {
+  color: #fff;
+  opacity: 1;
+}
+/* .no: nothing to move on to right now. .off: the city has its own menu, and the details have their own Close */
+#bar.off,
+#bar.no #go2 {
   opacity: 0;
   visibility: hidden;
   transition:
     opacity 0.15s,
     visibility 0s 0.15s;
 }
-#bar span {
-  display: flex;
-  gap: 1.6em;
-}
-#bar button {
-  pointer-events: auto;
-  opacity: 0.86;
+@media (max-width: 700px) {
+  #bar {
+    flex-direction: column-reverse;
+  }
+  #bar span:first-child {
+    justify-content: space-between;
+  }
+  #go2 {
+    justify-content: flex-end;
+  }
 }
 #skip {
   position: fixed;
@@ -1098,8 +1122,8 @@ button,
   left: var(--x);
   width: var(--w);
   top: max(20px, 9vh);
-  max-height: calc(100vh - max(20px, 9vh) - 12px);
-  max-height: calc(100svh - max(20px, 9vh) - 12px);
+  max-height: calc(100vh - max(20px, 9vh) - 64px);
+  max-height: calc(100svh - max(20px, 9vh) - 64px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -1187,19 +1211,6 @@ button,
 #cp {
   color: var(--mist);
 }
-#abb {
-  position: absolute;
-  left: clamp(16px, 2.3vw, 44px);
-  bottom: clamp(6px, 1.6vh, 20px);
-  font-size: clamp(15px, 0.94vw, 18px);
-  text-shadow: 0 1px 10px #04060a;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-#ab.in #abb {
-  opacity: 0.86;
-  pointer-events: auto;
-}
 #abv {
   position: fixed;
   inset: 0;
@@ -1215,7 +1226,7 @@ button,
   width: 100%;
   top: var(--y);
   max-height: calc(100svh - var(--y));
-  padding: 2px clamp(20px, 6vw, 60px) 64px;
+  padding: 2px clamp(20px, 6vw, 60px) 104px;
   font-size: 16px;
 }
 #ab.st::before {
@@ -1234,11 +1245,17 @@ button,
 #ab.st .ml a {
   font-size: 1.22em;
 }
-#ab.st #abb {
-  left: auto;
-  right: 14px;
-  top: 8px;
-  bottom: auto;
+#ab.st::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 104px;
+  background: linear-gradient(#050a1400, #050a14 56%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+#ab.st.in::after {
+  opacity: 1;
 }
 
 /* ---------- tall windows: every project puts its words under the picture */
@@ -1300,8 +1317,6 @@ html:not(.live)
     #dim,
     #dx,
     #abv,
-    #abb,
-    #toa,
     #toc,
     #cp,
     #skip,
