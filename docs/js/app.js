@@ -1885,7 +1885,7 @@ function drawFog() {
 const HASH = ['', 'bombardier', 'valex', 'uart', 'procrastimate'],
   NAMES = ['Home', 'Bombardier', 'Valex', 'UART', 'ProcrastiMate'],
   LAST = 4,
-  FAST = 1.6;
+  FAST = navigator.vendor.startsWith('Apple') ? 1 : 1.6; // Safari can freeze when a film changes speed
 let at = 0,
   uiOff = false,
   arrived = -9,
