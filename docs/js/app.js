@@ -2230,7 +2230,8 @@ addEventListener(
 function steer(dt) {
   if (dtOn) return;
   const t = performance.now(),
-    nat = t - lastNat < 400 || dragBar,
+    // with less motion no flight covers the end of a swipe: let the browser settle first
+    nat = (t - lastNat < 400 || dragBar) && !(touch && still && (t - launch < 900 || now - deskT < 0.9)),
     tol = touch ? HH * 0.3 : 24;
   if (ab) {
     // About and Contact are the last two stops on the same bar
